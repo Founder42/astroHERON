@@ -56,6 +56,17 @@ Modernized, industrial-grade Bash CLI pipelines based on ESA's **Science Analysi
 ./RGS_script/rgs_comb_all.sh -o "0701981601,0701981901" -i <DATA_DIR> -s <SRC_NAME> [-d <OUT_DIR>]
 ```
 
+#### Instrumental Background Model Generation (`rgs_inst_bkg.sh`)
+- Generates XMM-Newton RGS instrumental background spectra using SAS `rgsbkgmodel` for both RGS1 and RGS2 modules from `*EVENLI*` event lists.
+- Preserves full `SAS_CCFPATH`, `SAS_CCF`, and `SAS_ODF` calibration setup and supports batch processing across multiple comma-separated ObsIDs.
+- Supports configurable spectral dispersion order (`-O`, `1` or `2`, default: `1`), configurable PSF cross-dispersion inclusion percentage (`-p`, default: `90`), optional custom filename tag (`-s`), and automatic Scheduled (`S`) / Unscheduled (`U`) exposure handling.
+- Outputs `{ObsID}[_{NAME}]_o{ORDER}_rgs{1|2}_instbkg.fits`.
+
+```bash
+# Example:
+./RGS_script/rgs_inst_bkg.sh -o "0084030101,0900170101" -i <DATA_DIR> [-s <NAME>] [-O 1] [-p 90] [-c <CCF_PATH>]
+```
+
 ---
 
 ### 2. XMM-Newton EPIC (`EPIC_script/`)
